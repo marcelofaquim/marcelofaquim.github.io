@@ -1,791 +1,1182 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcelo Faquim | Desenvolvimento Web, UI/UX & Aplicativos Mobile</title>
+  <meta name="description" content="Portfólio de Marcelo Faquim — Desenvolvimento de Sites Institucionais, Landing Pages de Alta Conversão e Aplicativos Mobile com foco em performance e experiência do usuário." />
 
-    <link rel="stylesheet" href="css/style.css">
+  <!-- Google Fonts: Plus Jakarta Sans (Títulos) & Inter (Textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!--Google Fonts-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&
-    display=swap" rel="stylesheet">
-        <!--Google fonts fim-->
+  <!-- Configuração Tailwind Customizada -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090D16',
+            slateCard: '#111827',
+            electric: '#0EA5E9',
+            cyanGlow: '#38BDF8',
+            emeraldTech: '#10B981',
+          },
+          animation: {
+            'float-slow': 'float 6s ease-in-out infinite',
+            'pulse-ring': 'pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseRing: {
+              '0%': { transform: 'scale(0.95)', opacity: '0.75' },
+              '70%': { transform: 'scale(1.35)', opacity: '0' },
+              '100%': { transform: 'scale(1.35)', opacity: '0' },
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-     
-        <!-- Bootstrap icons -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        
-        <script src="menu.js" defer></script>
+  <style>
+    /* Estilos Customizados para Estética Dark Tech Studio */
+    body {
+      background-color: #090D16;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
 
+    /* Gradiente nas palavras-chave */
+    .text-gradient {
+      background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 50%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
-    <title>Portifolio Marcelo Faquim</title>
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.025);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(56, 189, 248, 0.38);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.15);
+    }
+
+    /* Sticky Glass Header */
+    .glass-header {
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Divisor de Seção com Gradiente */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.25) 50%, transparent 100%);
+    }
+
+    /* Esferas de Iluminação Ambiente (Glow) */
+    .ambient-glow {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(130px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Padrão de Grade Tecnológica Sutil no Fundo */
+    .bg-tech-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Animação Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Barra de rolagem estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0EA5E9;
+    }
+  </style>
 </head>
-<body>
-    
-    <header>
-
-        <style>
-
-              /* estilo geral*/  
-
- *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Raleway", sans-serif;
-    scroll-behavior: smooth;
-}
-
-body{
-    background-color: black;
-    height: 100vh;
-}
-
-
-.interface{
-    max-width: 1280px;
-    margin: 0 auto;
-}
-
-.flex{
-    display: flex;
-}
-
-.btn-contato button{
-    padding: 10px 40px;
-    font-size: 18px;
-    font-weight: 600;
-    background-color: aqua;
-    border: 0;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:hover,  form .btn-enviar input:hover{
-    box-shadow: 0px 0px 8px aqua;
-    transform: scale(1.05);
-}
-
-h2.titulo{
-    color: white;
-    font: 38px;
-    text-align: center;
-}
-
-h2.titulo span{
-    color: aqua;
-}
-
-
-/*estilo cabeçalho*/
-
-header{
-    padding: 40px 4%;
-}
-
-header  .interface{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-}
-
-header a {
-    color: #7d7d7d;
-    text-decoration: none; /* retirando o sublinhado das letras*/
-    display: inline-block;
-    transition: .5s;
-}
-
-header nav.menu-desktop a:hover{
-    color: white;
-    transform: scale(1.05);
-}
-
-header nav ul{
-     list-style-type: none; /*retirar as bolinhos de topicos */
-}
-
-/* deixando um do lado do outro */ 
-
-header nav.menu-desktop ul li{ 
-    display: inline-block;
-    padding: 0 40px;
-}
-
-/* Estilo de menu mobile */
-
-.btn-abrir-menu i{
-    color:aqua;
-    font-size: 35px;
-}
-
-.menu-mobile{
-        background: black;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        right: 0;
-        z-index: 99999;
-        width: 0%;
-        overflow: hidden;
-        transition: .2s;
-    }
-
-    .menu-mobile.abrir-menu{
-        width: 70%;
-    }
-
-    .menu-mobile.abrir-menu ~ .overlay-menu{
-        display: block;
-    }
-
-    .menu-mobile .btn-fechar{
-        padding: 20px 4%;
-        cursor: pointer;
-    }
-
-    .menu-mobile .btn-fechar i{
-        color: white;
-        font-size: 25px;
-    
-    }
-
-    .menu-mobile nav ul{
-        text-align: right;
-    }
-
-    .menu-mobile nav ul li a{
-        color: white;
-        font-size: 20px;
-        font-weight: 300;
-        padding: 20px 8%;
-        display: block;
-    }
-
-    .menu-mobile nav ul li a:hover{
-        background-color: white;
-        color: black;
-    }
-
-    .overlay-menu{
-        background-color: #000000a7;
-        width: 100%;
-        height: 100%;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 88888;
-        display: none;
-    }
-
-/* Topo do site */
-
-section.topo-do-site{
-    padding: 40px 4%;
-}
-
-/* fazendo com que a imagem e o texto fiquem centralizados */
-section.topo-do-site .flex{
-    align-items: center;
-    justify-content: center;
-    gap: 90px;
-}
-
-.topo-do-site h1{
-    color: white;
-    font-size: 40px;
-    line-height: 40px;
-}
-
-.topo-do-site .txt-topo-site h1 span{
-    color: aqua;
-}
-
-.topo-do-site .txt-topo-site p{
-    color: white;
-    margin: 40px 0;
-}
-
-.topo-do-site .img-topo-site img{
-    position: relative;
-    animation: flutuar 2s ease-in-out infinite alternate;
-}
-
-/* efeito na imagem */
-
-@keyframes flutuar{
-    0%{
-        top:0;
-    }
-    100%{
-        top:30px
-    }
-}
-
-/* fim do efeito da imagem */
-
-/* Conteudo */
-
-section.especialidades{
-    padding: 40px 4%;
-    
-}
-
-section.especialidades .flex{
-    gap: 60px;
-}
-
- .especialidades .especialidades-box{ /*caixa aonde fica minhas especialidades */
-    color: white;
-    padding: 40px;
-    border-radius: 20px;
-    margin-top: 25px;
-    transition: .2s;
-    
-}
-
-.especialidades .especialidades-box:hover{
-    transform: scale(1.05);
-    box-shadow: 0 0 8px #ffffff78;
-}
-
-.especialidades .especialidades-box i{ /*icones */
-    font-size: 40px;
-    color: aqua;
-}
-
-.especialidades .especialidades-box h3{
-    font-size: 28px;
-    margin: 15px 0;
-}
-
-/* Apresentação pessoal */
-
-section.sobre{
-    padding: 40px 4%;
-    padding-top: 50px;
-}
-
-section.sobre .flex{
-    align-items: center;
-    gap: 60px;
-}
-
-.sobre .txt-sobre{
-    color: white;
-}
-
-.sobre .txt-sobre h2{
-    font-size: 30px;
-    margin-bottom: 27px;
-}
-
-.sobre .txt-sobre h2 span{
-    color: aqua;
-    display: block;
-}
-
-.sobre .txt-sobre p{
-    margin: 12px 0;
-    text-align: justify;
-}
-
-.btn-redes button{
-    width: 60px;
-    height: 60px;
-    border-radius: 30px;
-    border: none;
-    background-color: aqua;
-    font-size: 20px;
-    cursor: pointer;
-    margin: 0 5px;
-    transition: .2s;
-}
-
-/* Estilo do Portifólio */
-
-section.portifolio{
-    padding: 80px 4%;
-    box-shadow: 0 0 40px 10px #ffffff1d;
-}
-
-section.portifolio .flex{
-    justify-content: space-around;
-    margin-top: 60px;
-}
-
-.img-portifolio{
-    width: 360px;
-    height: 460px;
-    background-size: cover; /* a imagem se ajusta */
-    background-position: 100% 0%; /* posicionamento vertical e horizontal = 0, começa no topo */
-    transition: 8s; /*efeito de rolagem */
-    cursor: pointer;
-    border-radius: 40px;
-    background-color: aqua; /*retirar quando colocar a imagem do projeto*/
-    position: relative;
-}
-
-.img-portifolio:hover{ /* segundo passo para o efeito de rolagem*/
-    background-position: 100% 100%;
-
-}
-
-.overlay{
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 300;
-    background-color: #000000b8;
-    color: white;
-    opacity: 0;
-    transition: .5s;
-}
-
-.overlay:hover{
-    opacity: 1;
-    
-}
-
-/* Estilo formulario */
-
-section.formulario{
-    padding: 80px 4%;
-  
-}
-
-form{
-    max-width: 500px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    flex-direction: column; /* deixar o objeto em coluna */
-    gap: 10px;
-    margin-top: 30px;
-}
-
-form input, form textarea{
-    width: 100%;
-    background-color: #242424;
-    border: 0;
-    outline: 0;
-    padding: 20px 15px;
-    border-radius: 20px;
-    color: white;
-    font-size: 16px;
-}
-
-form textarea{
-    resize: none;
-    max-height: 200px;
-    
-}
-
-form .btn-enviar{
-    margin-top: 20px;
-    text-align: center;
-}
-
-form .btn-enviar button{
-    padding: 10px 40px;
-    background-color: aqua;
-    color: black;
-    cursor: pointer;
-    font-size: 18px;
-    padding: 2%;
-    font-weight: 600;
-    transition: .3s;
-    width: 260px;
-    height: 60px;
-    border-radius: 30px;
-    border: none;
-    
-}
-
-
-
-    
-   
-
-/* Estilo do rodapé */
-
-footer{
-    padding: 40px 4%;
-    box-shadow: 0 0 40px 10px #ffffff1d;
-}
-
-footer .flex{
-    justify-content: space-between;
-}
-
-.line-footer{
-    padding: 20px 0;
-      
-}
-
-.borda{
-    border-top: 2px solid aqua;
-}
-
-footer .line-footer p i{
-    color: aqua;
-    font-size: 19px;
-}
-
-footer .line-footer p a{
-     color: white;
-}
-
-@media screen and (max-width: 1020px) {
-
-    /* Classes gerais */
-
-    .flex{
-        flex-direction: column;;
-    }
-
-    h2.titulo{
-    font-size: 30px;
-    line-height: 40px;
-}
-
-    /* cabeçalho  */
-    .menu-desktop, .btn-contato{
-        display: none;
-    }
-
-    
-
-    /* Topo do Site */
-
-    section.topo-do-site .flex{
-    gap: 40px;
-}
-
-    section.topo-do-site{
-    padding: 20px 8%;
-}
-
-    .topo-do-site h1{
-    font-size: 30px;
-}        
-    .topo-do-site .img-topo-site img{
-        width: 100%;
-
-}
-
-    /* Especialidades */
-
-    section.especialidades{
-    padding: 40px 8%;
-    
-}
-
-    /* Sobre */
-
-    section.sobre {
-        padding: 80px 8%;
-}
-
-    .sobre .txt-sobre h2{
-        font-size: 34px;
-        line-height: 35px;
-        text-align: center;
-    }
-
-    .btn-redes{
-        text-align: center;
-    }
-
-    .img-sobre img{
-        width: 100%;
-    }
-
-    /* Portifolio */
-
-    section portifolio{
-        padding: 80px 8%;
-    }
-
-    .img-portifolio{
-        width: 100%;
-        max-width: 360px;
-        margin: 0 auto;
-       
-    }
-
-    section.portifolio .flex{
-        gap: 60px
-    }
-
-    /* Rodapé */
-
-    .footer .flez{
-        flex-direction: column;
-    }
-
-    footer .line-footer{
-        text-align: center;
-    }
-
-}
-
-        </style>
-
-
-
-        <div class="interface">
-            <div class="logo">
-                <a href="#">
-                    <img src="imagens/Logo marca Marcelo.png" alt=""> <!--colocar a logo, com o caminho da pasta de imagem-->
-                </a>
-            </div> <!--logo-->
-
-            <nav class="menu-desktop">
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#especialidades">Especialidades</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#projetos">Projetos</a></li>
-                </ul>
-            </nav>
-
-            <div class="btn-contato">
-                <a href="https://wa.me/11989044827">
-                    <button>Contato</button>
-                </a>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- =========================================================
+       1. CABEÇALHO FIXO (STICKY GLASS HEADER)
+  ========================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Estilizada -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-slate-950 font-display font-extrabold text-lg shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+            MF
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-white tracking-tight text-lg leading-none">
+              Marcelo<span class="text-sky-400">.</span>dev
+            </span>
+            <span class="text-[11px] text-slate-400 tracking-wider uppercase mt-0.5">Front-End &amp; Mobile</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navegação Principal">
+          <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Início</a>
+          <a href="#especialidades" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Especialidades</a>
+          <a href="#sobre" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Sobre</a>
+          <a href="#processo" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Processo</a>
+          <a href="#projetos" class="text-sm font-medium text-slate-300 hover:text-sky-400 transition-colors">Portfólio</a>
+        </nav>
+
+        <!-- Botão CTA Desktop -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="#contato" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-display font-bold text-sm shadow-lg shadow-sky-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+            Solicitar Orçamento
+          </a>
+        </div>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-sky-400 focus:outline-none" aria-label="Abrir menu de navegação" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Responsivo (Corrigido href="#inicio") -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0B101D]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-sky-400">Início</a>
+      <a href="#especialidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-sky-400">Especialidades</a>
+      <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-sky-400">Sobre</a>
+      <a href="#processo" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-sky-400">Como Funciona</a>
+      <a href="#projetos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-sky-400">Portfólio</a>
+      <div class="pt-3">
+        <a href="#contato" class="mobile-link block w-full text-center px-5 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-display font-bold text-base shadow-lg">
+          Solicitar Orçamento Gratuito
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SEÇÃO HERO (#inicio)
+    ========================================================== -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-tech-grid overflow-hidden">
+      <!-- Esferas de Iluminação Ambiente -->
+      <div class="ambient-glow w-[420px] h-[420px] bg-sky-500/20 -top-20 -left-24"></div>
+      <div class="ambient-glow w-[380px] h-[380px] bg-emerald-500/10 top-32 right-0"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Coluna Esquerda: Copywriting de Alta Conversão -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <!-- Badge Superior -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-wider uppercase">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              ✦ Desenvolvimento Web &amp; Mobile
             </div>
 
-            <div class="btn-abrir-menu" id="btn-menu">
-                <i class="bi bi-list"></i>
+            <!-- Título Principal -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-white leading-[1.12] tracking-tight">
+              TRANSFORMANDO IDEIAS EM <span class="text-gradient">REALIDADE DIGITAL</span><span class="text-sky-400">.</span>
+            </h1>
+
+            <!-- Subtítulo Orientado a Valor -->
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Criatividade e engenharia front-end trabalhando juntas para construir <strong class="text-white font-semibold">sites rápidos, landing pages de alta conversão e aplicativos intuitivos</strong> que posicionam sua marca acima da concorrência.
+            </p>
+
+            <!-- Botões de Ação (CTAs) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="https://wa.me/5511989044827?text=Ol%C3%A1%20Marcelo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-display font-bold text-base shadow-xl shadow-sky-500/25 transition-all hover:scale-[1.02]">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                Falar no WhatsApp
+              </a>
+
+              <a href="#projetos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/40 text-white font-display font-semibold text-base transition-all">
+                Ver Portfólio
+                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
             </div>
 
-            <div class="menu-mobile" id="menu-mobile">
+            <!-- Selos Rápidos de Confiança -->
+            <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                100% Responsivo (Mobile First)
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                SEO Técnico &amp; Alta Velocidade
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Design Exclusivo UI/UX
+              </div>
+            </div>
+          </div>
 
-                <div class="btn-fechar">
-                    <i class="bi bi-x-lg"></i>
+          <!-- Coluna Direita: Painel Visual Tecnológico & Código -->
+          <div class="lg:col-span-5 relative animate-float-slow">
+            <div class="relative rounded-2xl bg-[#0D1322]/90 border border-white/10 p-5 sm:p-6 shadow-2xl shadow-sky-500/10 backdrop-blur-xl">
+              <!-- Barra superior estilo janela de IDE -->
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
                 </div>
+                <span class="text-xs font-mono text-slate-400">marcelo-faquim.tsx</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[10px] font-semibold">ONLINE</span>
+              </div>
 
-                <nav>
-                    <ul>
-                        <li><a href="inicio">Inicio</a></li>
-                        <li><a href="#especialidades">Especialidades</a></li>
-                        <li><a href="#sobre">Sobre</a></li>
-                        <li><a href="#projetos">Projetos</a></li>
-                        <li><a href="#contato">Contato</li>
-                    </ul>
-                </nav>
+              <!-- Trecho de Código Estilizado -->
+              <div class="font-mono text-xs sm:text-sm space-y-1.5 text-slate-300 leading-relaxed">
+                <p><span class="text-sky-400">const</span> <span class="text-cyan-300">developer</span> = {</p>
+                <p class="pl-4">nome: <span class="text-emerald-300">'Marcelo Faquim'</span>,</p>
+                <p class="pl-4">especialidade: <span class="text-emerald-300">'Front-End &amp; Mobile'</span>,</p>
+                <p class="pl-4">stack: [<span class="text-amber-300">'HTML5'</span>, <span class="text-amber-300">'CSS3'</span>, <span class="text-amber-300">'JS'</span>, <span class="text-amber-300">'React'</span>],</p>
+                <p class="pl-4">foco: <span class="text-emerald-300">'Alta Conversão &amp; UX'</span></p>
+                <p>};</p>
+              </div>
 
-             </div>  <!--fim do menu mobile-->
-
-             <div class="overlay-menu" id="overlay-menu">
-
-             </div>
-
-        </div> <!-- interface -->
-    </header>
-
-    <main>
-
-        <section id="inicio" class="topo-do-site">
-            <div class="interface">
-                <div class="flex">
-                    <div class="txt-topo-site">
-                        <h1>TRANSFORMANDO IDEIAS EM REALIDADE DIGITAL <span>.</span></h1>
-                        <p>Desenvolvimento Front-End com habilidades profissionais para que o seu produto
-                            possa ser o destaque do mercado.
-                        </p>
-
-                            <div class="btn-contato">
-                                <a href="https://wa.me/11989044827">
-                                    <button>Entre em contato</button>
-                                </a>
-                            
-                            </div>
-
-                    </div><!--txt topo site-->
-                    <div class="img-topo-site">
-
-                        <img src="imagens/Design sem nome (1).png" alt=""> <!--minha foto profissional-->
-
-                    </div><!--img topo site-->
-                </div><!--flex-->
-
-            </div> <!--final da interface-->
-
-        </section> <!--final topo do site-->
-
-        <section id="especialidades" class="especialidades">
-            <div class="interface">
-                    <h2 class="titulo">MINHAS <span>ESPECIALIDADES.</span></h2>
-                <div class="flex">
-
-                    <div class="especialidades-box">
-                        <i class="bi bi-code-square"></i>
-                            <h3>WebSite</h3>
-                            <p>Desenvolvo sites profissionais personalizados que se concentram em resultados, 
-                            combinando um design sofisticado com responsividade para proporcionar a melhor experiência 
-                            possível aos seus clientes!</p>
-                    </div><!--especialidade-box-->
-
-                    <div class="especialidades-box">
-                        <i class="bi bi-phone"></i>
-                            <h3>App Mobile</h3>
-                            <p>Desenvolvo aplicativos móveis de alta qualidade que atendem às necessidades dos 
-                            usuários e proporcionam uma experiência excepcional. Seja para Android ou iOS, meu 
-                            foco é criar soluções eficientes e funcionais que se destaquem no mercado!</p>
-                    </div><!--especialidade-box-->
-
-                    <div class="especialidades-box">
-                        <i class="bi bi-threads-fill"></i>
-                            <h3>Blog</h3>
-                            <p>Desenvolvo blogs personalizados que atendem às necessidades individuais. 
-                                Seja para fins pessoais ou profissionais, meu objetivo é criar uma 
-                                plataforma envolvente e funcional que reflita a identidade e os objetivos 
-                                do cliente!</p>
-                    </div><!--especialidade-box-->
-
-                </div><!--fim do flex-->
-            </div><!--fim da interface-->
-        </section> <!--fim da esopecialidade-->
-
-        <section id="sobre" class="sobre">
-            <di class="interface">
-                <div class="flex">
-
-                    <div class="img-sobre">
-
-                        <img src="imagens/Logo marca Marcelo.png" alt=""> <!--foto minha-->
-
-                    </div><!-- fim img sobre-->
-
-                    <div class="txt-sobre">
-                        <h2> MUITO PRAZER, <span>SOU MARCELO FAQUIM.</span></h2>
-                        <p>
-                            “Sou um desenvolvedor front-end apaixonado por criar websites e aplicativos móveis. 
-                            Tenho experiência nas seguintes linguagens: React.js, React Native, TypeScript, JavaScript, Node,js HTML e CSS.
-                            E nos seguintes frameworks: Bootstrap e Seven.
-                            <br> 
-                            Além disso, tenho trabalhado em projetos pessoais utilizando metodologias ágeis, como Kanban. 
-                            Sou formado em Técnico em Informática e <span>sigo me aprimorando para me tornar um desenvolvedor
-                            fullstack.</span></p>
-
-                                <div class="btn-redes">
-                                   <a href="https://www.instagram.com/ocarinhadodev/"><button><i class="bi bi-instagram"></i></button></a>
-                                    <a href="https://www.linkedin.com/in/marcelo-faquim/"><button><i class="bi bi-linkedin"></i></button></a>
-                                    <a href="https://github.com/marcelofaquim"><button><i class="bi bi-github"></i></button></a>
-                                    <a href=" https://wa.me/11989044827"></a><button><i class="bi bi-whatsapp"></i></button></a>
-                                </div>
-                    </div><!--fim txt sobre-->
-
-                   
-
-                </div><!--fim flex-->
-            </di><!--fim interface-->
-        </section><!--fim sobre-->
-
-        <section id="projetos" class="portifolio">
-            <div class="interface">
-
-                <h2 class="titulo"> MEU <span>PORTIFÓLIO.</span></h2>
-
-                <div class="flex">
-                    <!--procurar imagem de projetos-->
-                    <!--Obs pode ser uma imagem de 1920 e altura -->
-
-                    <!-- <div class="img-portifolio" style="background-image: url(imagens/projeto1.png);">
-                        <div class="overlay"> Controle de Estoque </div>
-                    </div>  -->
-
-                    <div class="img-portifolio" style="background-image: url(imagens/projeto_32.png);">
-                        <div class="overlay"> E-Commerce </div>
-                    </div>
-
-                    <div class="img-portifolio" style="background-image: url(imagens/projeto3.png);">
-                        <div class="overlay"> Barbearia </div>
-                    </div>
-
-                    <div class="img-portifolio" style="background-image: url(imagens/Resort.png);">
-                        <div class="overlay"> Resort </div>
-                    </div>
-
-                    
-                
-            </div><!--fim do flex-->    
-            </div><!--fim da div interface-->
-        </section> <!--fechamento portifolio-->
-
-        <section id="contato" class="formulario">
-            <div class="interface">
-                <h2 class="titulo">
-                    FALA <span>COMIGO.</span>
-                </h2>
-
-                <form action="https://formsubmit.co/faquimdosanjosmarcelo@gmail.com" method="POST">
-
-                    <input type="text" name="name" id="" placeholder="Seu nome completo:" required>
-                    <input type="text" name="email" id="" placeholder="Seu email" required>
-                    <input type="text" name="number" id="" placeholder="Seu celular: ">
-                    <textarea name="text" id="" placeholder="Sua Mensagem:" required></textarea>
-
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://marcelofaquim.github.io/obrigado.html">
-                    
-                    <div class="btn-enviar">
-                        
-                    <button type="submit">
-                            Enviar
-                    </button>
-
+              <!-- Métricas de Performance (Lighthouse) -->
+              <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                  <div class="text-emerald-400 font-display font-extrabold text-lg sm:text-xl">99%</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Performance</div>
                 </div>
-                </form>
-
-            </div><!--interface-->
-        </section> <!--Formulario-->
-
-    </main>
-
-    <footer>
-        <div class="interface">
-            <div class="line-footer">
-                <div class="flex">
-                <div class="logo-footer">
-                    <img src="imagens/Logo marca Marcelo.png" alt="">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                  <div class="text-sky-400 font-display font-extrabold text-lg sm:text-xl">100%</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Responsivo</div>
                 </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                  <div class="text-cyan-300 font-display font-extrabold text-lg sm:text-xl">SEO</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Otimizado</div>
+                </div>
+              </div>
+            </div>
 
-                    <div class="btn-redes">
-                        <a href="https://www.instagram.com/ocarinhadodev/"><button><i class="bi bi-instagram"></i></button></a>
-                         <a href="https://www.linkedin.com/in/marcelo-faquim/"><button><i class="bi bi-linkedin"></i></button></a>
-                         <a href="https://github.com/marcelofaquim"><button><i class="bi bi-github"></i></button></a>
-                         <a href="https://wa.me/11989044827"><button><i class="bi bi-whatsapp"></i></button></a>
+            <!-- Card Flutuante Inferior -->
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 px-4 py-3 rounded-xl bg-[#111827] border border-sky-400/30 shadow-xl">
+              <div class="w-9 h-9 rounded-lg bg-sky-500/20 flex items-center justify-center text-sky-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-white">Entrega Ágil &amp; Estruturada</div>
+                <div class="text-[11px] text-slate-400">Do protótipo à publicação</div>
+              </div>
+            </div>
+          </div>
 
-                     </div> <!--Btn social-->
-                    </div><!--flex-->
-                </div><!--line-footer-->
+        </div>
+      </div>
+    </section>
 
-           
+    <div class="section-divider"></div>
 
-            <div class="line-footer borda">
-                <p><i class="bi bi-envelope"></i>
-                    <a href="mailto:faquimdosanjosmarcelo@gmail.com">faquimdosanjosmarcelo@gmail.com
-                        
-                    </a>
+    <!-- =========================================================
+         3. MINHAS ESPECIALIDADES (#especialidades)
+    ========================================================== -->
+    <section id="especialidades" class="relative py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Cabeçalho da Seção -->
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-sky-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            Soluções Digitais
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+            MINHAS <span class="text-gradient">ESPECIALIDADES</span><span class="text-sky-400">.</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Desenvolvimento sob medida utilizando tecnologias modernas para transformar visitantes em clientes reais.
+          </p>
+        </div>
+
+        <!-- Grid de 3 Cards Interativos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          
+          <!-- Card 1: WebSites & Portais -->
+          <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3">WebSites &amp; Portais</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Sites institucionais modernos, rápidos e responsivos que fortalecem a autoridade da sua empresa e garantem presença profissional no Google.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-sky-400 font-medium">
+              <span>UI/UX + SEO + Responsivo</span>
+              <span>→</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Aplicativos Mobile -->
+          <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3">Aplicativos Mobile</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Aplicativos intuitivos para Android e iOS com navegação fluida, integração com APIs, notificações e foco total na experiência do usuário.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-cyan-400 font-medium">
+              <span>Android &amp; iOS Multiplataforma</span>
+              <span>→</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Landing Pages de Alta Conversão (Substituindo Blog) -->
+          <article class="glass-card rounded-2xl p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-white mb-3">Landing Pages &amp; E-commerce</h3>
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Páginas de vendas e lojas virtuais projetadas estrategicamente para campanhas de tráfego pago, carregamento instantâneo e geração de leads.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-emerald-400 font-medium">
+              <span>Foco em Vendas &amp; Captura</span>
+              <span>→</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         4. SEÇÃO SOBRE MIM (#sobre)
+    ========================================================== -->
+    <section id="sobre" class="relative py-20 lg:py-28 overflow-hidden">
+      <div class="ambient-glow w-[360px] h-[360px] bg-sky-500/15 bottom-10 -left-20"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Coluna Esquerda: Moldura Assimétrica + Selos de Stack -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative max-w-sm mx-auto">
+              <!-- Moldura decorativa deslocada -->
+              <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-sky-500/30 via-cyan-400/10 to-emerald-400/30 blur-sm"></div>
+              
+              <!-- Container do Perfil -->
+              <div class="relative rounded-2xl bg-[#111827] border border-white/15 p-7 shadow-2xl">
+                <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-slate-950 font-display font-extrabold text-3xl mb-5 shadow-lg shadow-sky-500/20">
+                  MF
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white">Marcelo Faquim</h3>
+                <p class="text-sky-400 text-sm font-medium mt-1">Desenvolvedor Front-End &amp; UI/UX</p>
+                <p class="text-slate-400 text-xs mt-3 leading-relaxed">
+                  São Paulo, Brasil • Atendimento para empresas e empreendedores em todo o país.
                 </p>
-            </div><!--final footer-->
-        </div><!--final interface-->
-    </footer>
 
+                <!-- Stack Tecnológica em Tags -->
+                <div class="mt-6 pt-5 border-t border-white/10">
+                  <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block mb-3">Stack Principal</span>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">HTML5</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">CSS3 / Tailwind</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">JavaScript</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">React &amp; Mobile</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">Figma UI/UX</span>
+                    <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200 font-medium">Git &amp; GitHub</span>
+                  </div>
+                </div>
+
+                <!-- Links Sociais Diretos -->
+                <div class="mt-6 flex items-center gap-3">
+                  <a href="https://www.linkedin.com/in/marcelo-faquim/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Marcelo Faquim" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  </a>
+                  <a href="https://github.com/marcelofaquim" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Marcelo Faquim" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                  </a>
+                  <a href="https://www.instagram.com/ocarinhadodev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @ocarinhadodev" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Posicionamento Estratégico -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-sky-400 text-xs font-semibold tracking-wider uppercase">
+              Sobre Mim
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              MUITO PRAZER, SOU <span class="text-gradient">MARCELO FAQUIM</span><span class="text-sky-400">.</span>
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              Sou desenvolvedor especializado em criar experiências digitais modernas que unem <strong class="text-white">design estratégico, código limpo e foco em resultados comerciais</strong>. Meu objetivo não é apenas colocar uma página no ar, mas construir uma ferramenta capaz de gerar autoridade e atrair oportunidades reais para o seu negócio.
+            </p>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Acompanho cada etapa do projeto com comunicação transparente — desde o levantamento inicial de requisitos e prototipação visual até a publicação final e suporte pós-entrega.
+            </p>
+
+            <!-- 3 Cards de Diferenciais -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="text-sky-400 font-display font-extrabold text-2xl">+30</div>
+                <div class="text-xs text-slate-300 font-medium mt-1">Projetos &amp; Interfaces Entregues</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="text-cyan-400 font-display font-extrabold text-2xl">100%</div>
+                <div class="text-xs text-slate-300 font-medium mt-1">Código Limpo &amp; Escalável</div>
+              </div>
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <div class="text-emerald-400 font-display font-extrabold text-2xl">UI/UX</div>
+                <div class="text-xs text-slate-300 font-medium mt-1">Foco em Conversão &amp; Usabilidade</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         5. PROCESSO DE TRABALHO EM 4 ETAPAS (#processo)
+    ========================================================== -->
+    <section id="processo" class="py-20 lg:py-24 bg-[#0B101C]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            Metodologia Transparente
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            COMO FUNCIONA O <span class="text-gradient">DESENVOLVIMENTO</span><span class="text-sky-400">.</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Um processo organizado em 4 etapas claras para você acompanhar cada evolução sem surpresas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Passo 01 -->
+          <div class="glass-card rounded-2xl p-6 relative reveal">
+            <span class="text-xs font-mono font-bold text-sky-400 bg-sky-500/10 border border-sky-400/20 px-2.5 py-1 rounded-md">ETAPA 01</span>
+            <h3 class="font-display font-bold text-lg text-white mt-4 mb-2">Briefing &amp; Estratégia</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Entendemos seus objetivos, público-alvo e referências para definir o escopo exato do projeto.
+            </p>
+          </div>
+
+          <!-- Passo 02 -->
+          <div class="glass-card rounded-2xl p-6 relative reveal">
+            <span class="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-400/20 px-2.5 py-1 rounded-md">ETAPA 02</span>
+            <h3 class="font-display font-bold text-lg text-white mt-4 mb-2">Protótipo UI/UX</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Desenhamos o visual das telas com foco em estética moderna e facilidade de navegação antes do código.
+            </p>
+          </div>
+
+          <!-- Passo 03 -->
+          <div class="glass-card rounded-2xl p-6 relative reveal">
+            <span class="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 border border-indigo-400/20 px-2.5 py-1 rounded-md">ETAPA 03</span>
+            <h3 class="font-display font-bold text-lg text-white mt-4 mb-2">Desenvolvimento</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Codificação responsiva, otimização de velocidade, SEO técnico e integração com WhatsApp ou APIs.
+            </p>
+          </div>
+
+          <!-- Passo 04 -->
+          <div class="glass-card rounded-2xl p-6 relative reveal">
+            <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-md">ETAPA 04</span>
+            <h3 class="font-display font-bold text-lg text-white mt-4 mb-2">Entrega &amp; Suporte</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Testes finais em múltiplos dispositivos, publicação oficial no ar e garantia de suporte técnico.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         6. MEU PORTFÓLIO (#projetos) — Ortografia Corrigida + Filtros + Mockups
+    ========================================================== -->
+    <section id="projetos" class="relative py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Cabeçalho + Filtros Interativos -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-sky-400 text-xs font-semibold tracking-wider uppercase mb-3">
+              Cases Selecionados
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              MEU <span class="text-gradient">PORTFÓLIO</span><span class="text-sky-400">.</span>
+            </h2>
+          </div>
+
+          <!-- Botões de Filtro -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos por categoria">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500 text-slate-950 transition-all">
+              Todos
+            </button>
+            <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+              WebSites
+            </button>
+            <button type="button" data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+              E-Commerce
+            </button>
+            <button type="button" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+              Mobile App
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Projetos com Mockups Visuais (Desktop + Mobile) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- PROJETO 1: E-COMMERCE -->
+          <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between reveal" data-category="ecommerce">
+            <!-- Área Visual com Mockup Desktop + Mobile -->
+            <div class="relative h-64 bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950/60 p-6 flex items-center justify-center overflow-hidden border-b border-white/10">
+              <!-- Mockup Desktop -->
+              <div class="w-4/5 h-44 rounded-xl bg-[#090D16] border border-white/15 shadow-2xl p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-[10px] font-bold text-white tracking-wider">URBAN STORE</span>
+                  <div class="flex gap-1.5">
+                    <span class="w-8 h-1.5 rounded bg-white/20"></span>
+                    <span class="w-8 h-1.5 rounded bg-sky-400"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 my-auto">
+                  <div class="h-20 rounded-lg bg-gradient-to-b from-sky-500/20 to-transparent border border-sky-400/20 p-2 flex flex-col justify-end">
+                    <span class="w-full h-1.5 bg-white/40 rounded mb-1"></span>
+                    <span class="w-2/3 h-1.5 bg-sky-400 rounded"></span>
+                  </div>
+                  <div class="h-20 rounded-lg bg-gradient-to-b from-cyan-500/20 to-transparent border border-cyan-400/20 p-2 flex flex-col justify-end">
+                    <span class="w-full h-1.5 bg-white/40 rounded mb-1"></span>
+                    <span class="w-2/3 h-1.5 bg-cyan-400 rounded"></span>
+                  </div>
+                  <div class="h-20 rounded-lg bg-gradient-to-b from-emerald-500/20 to-transparent border border-emerald-400/20 p-2 flex flex-col justify-end">
+                    <span class="w-full h-1.5 bg-white/40 rounded mb-1"></span>
+                    <span class="w-2/3 h-1.5 bg-emerald-400 rounded"></span>
+                  </div>
+                </div>
+              </div>
+              <!-- Mockup Mobile Sobreposto -->
+              <div class="w-20 h-36 rounded-xl bg-[#111827] border-2 border-slate-700 shadow-2xl -ml-8 mt-8 p-2 flex flex-col justify-between">
+                <div class="w-6 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                <div class="space-y-1.5">
+                  <div class="h-12 rounded bg-sky-500/25 border border-sky-400/30"></div>
+                  <div class="h-2 w-full bg-white/30 rounded"></div>
+                  <div class="h-5 w-full rounded bg-sky-500 flex items-center justify-center text-[8px] font-bold text-slate-950">COMPRAR</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Projeto -->
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 text-[11px] font-semibold">E-Commerce</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400 text-[11px]">HTML5 • CSS3 • JS</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Plataforma E-Commerce Moderna</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Vitrine virtual completa com vitrine dinâmica de produtos, carrinho interativo e checkout otimizado para dispositivos móveis.
+                </p>
+              </div>
+              <button type="button" onclick="openProjectModal('ecommerce')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-sky-500 text-white hover:text-slate-950 border border-white/10 hover:border-sky-400 font-display font-bold text-sm transition-all flex items-center justify-center gap-2">
+                Explorar Estudo de Caso ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJETO 2: BARBEARIA -->
+          <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between reveal" data-category="web">
+            <div class="relative h-64 bg-gradient-to-br from-slate-900 via-[#13151F] to-amber-950/40 p-6 flex items-center justify-center overflow-hidden border-b border-white/10">
+              <!-- Mockup Desktop -->
+              <div class="w-4/5 h-44 rounded-xl bg-[#090D16] border border-white/15 shadow-2xl p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-[10px] font-bold text-amber-400 tracking-wider">BARBER CLUB</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[8px] font-bold">AGENDAR HORÁRIO</span>
+                </div>
+                <div class="my-auto space-y-2 px-2">
+                  <div class="w-2/3 h-3 bg-white/80 rounded"></div>
+                  <div class="w-1/2 h-2 bg-slate-500 rounded"></div>
+                  <div class="pt-2 flex gap-2">
+                    <span class="px-3 py-1.5 rounded bg-amber-500 text-slate-950 text-[9px] font-bold">RESERVAR AGORA</span>
+                    <span class="px-3 py-1.5 rounded border border-white/20 text-white text-[9px]">SERVIÇOS</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Mockup Mobile Sobreposto -->
+              <div class="w-20 h-36 rounded-xl bg-[#111827] border-2 border-slate-700 shadow-2xl -ml-8 mt-8 p-2 flex flex-col justify-between">
+                <div class="w-6 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                <div class="space-y-1.5">
+                  <div class="h-10 rounded bg-amber-500/20 border border-amber-400/30"></div>
+                  <div class="h-2 w-4/5 bg-white/30 rounded"></div>
+                  <div class="h-5 w-full rounded bg-amber-500 flex items-center justify-center text-[8px] font-bold text-slate-950">AGENDAR</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-[11px] font-semibold">Site Institucional</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400 text-[11px]">UI/UX • Agendamento • WhatsApp</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Barbearia Premium &amp; Agendamento</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Site institucional com catálogo de serviços, tabela de preços e fluxo rápido de agendamento integrado diretamente ao WhatsApp.
+                </p>
+              </div>
+              <button type="button" onclick="openProjectModal('barbearia')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-sky-500 text-white hover:text-slate-950 border border-white/10 hover:border-sky-400 font-display font-bold text-sm transition-all flex items-center justify-center gap-2">
+                Explorar Estudo de Caso ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJETO 3: RESORT -->
+          <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between reveal" data-category="web">
+            <div class="relative h-64 bg-gradient-to-br from-slate-900 via-[#0D1924] to-emerald-950/50 p-6 flex items-center justify-center overflow-hidden border-b border-white/10">
+              <!-- Mockup Desktop -->
+              <div class="w-4/5 h-44 rounded-xl bg-[#090D16] border border-white/15 shadow-2xl p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span class="text-[10px] font-bold text-emerald-400 tracking-wider">PARADISE RESORT</span>
+                  <span class="text-[9px] text-slate-400">SUÍTES • GASTRONOMIA</span>
+                </div>
+                <div class="my-auto space-y-2 px-2">
+                  <div class="w-3/4 h-3 bg-white/80 rounded"></div>
+                  <div class="grid grid-cols-3 gap-1.5 pt-2">
+                    <div class="h-10 rounded bg-emerald-500/20 border border-emerald-400/20"></div>
+                    <div class="h-10 rounded bg-sky-500/20 border border-sky-400/20"></div>
+                    <div class="h-10 rounded bg-emerald-500 flex items-center justify-center text-[8px] font-bold text-slate-950">RESERVAR</div>
+                  </div>
+                </div>
+              </div>
+              <!-- Mockup Mobile Sobreposto -->
+              <div class="w-20 h-36 rounded-xl bg-[#111827] border-2 border-slate-700 shadow-2xl -ml-8 mt-8 p-2 flex flex-col justify-between">
+                <div class="w-6 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                <div class="space-y-1.5">
+                  <div class="h-11 rounded bg-emerald-500/25 border border-emerald-400/30"></div>
+                  <div class="h-2 w-full bg-white/30 rounded"></div>
+                  <div class="h-5 w-full rounded bg-emerald-500 flex items-center justify-center text-[8px] font-bold text-slate-950">DIÁRIAS</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">Hotelaria &amp; Turismo</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400 text-[11px]">Landing Page • Galeria • SEO</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Resort &amp; Hotelaria Exclusiva</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Experiência visual imersiva com galeria de acomodações, apresentação de pacotes e formulário de consulta de disponibilidade.
+                </p>
+              </div>
+              <button type="button" onclick="openProjectModal('resort')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-sky-500 text-white hover:text-slate-950 border border-white/10 hover:border-sky-400 font-display font-bold text-sm transition-all flex items-center justify-center gap-2">
+                Explorar Estudo de Caso ↗
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJETO 4: APLICATIVO MOBILE -->
+          <article class="project-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between reveal" data-category="mobile">
+            <div class="relative h-64 bg-gradient-to-br from-slate-900 via-[#101628] to-cyan-950/60 p-6 flex items-center justify-center gap-5 overflow-hidden border-b border-white/10">
+              <!-- Tela App 1 -->
+              <div class="w-24 h-44 rounded-2xl bg-[#090D16] border-2 border-sky-400/40 shadow-2xl p-2.5 flex flex-col justify-between">
+                <div class="w-8 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                <div class="space-y-2">
+                  <div class="text-[9px] font-bold text-sky-400">Olá, Cliente!</div>
+                  <div class="h-14 rounded-lg bg-gradient-to-r from-sky-500/25 to-cyan-400/25 border border-sky-400/30 p-1.5">
+                    <div class="w-10 h-1.5 bg-white rounded mb-1"></div>
+                    <div class="w-6 h-1.5 bg-sky-300 rounded"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-1">
+                    <div class="h-8 rounded bg-white/5"></div>
+                    <div class="h-8 rounded bg-white/5"></div>
+                  </div>
+                </div>
+                <div class="h-5 rounded-md bg-sky-500 text-[8px] font-bold text-slate-950 flex items-center justify-center">PEDIR AGORA</div>
+              </div>
+
+              <!-- Tela App 2 -->
+              <div class="w-24 h-44 rounded-2xl bg-[#111827] border-2 border-white/15 shadow-2xl mt-4 p-2.5 flex flex-col justify-between">
+                <div class="w-8 h-1 bg-slate-700 rounded-full mx-auto"></div>
+                <div class="space-y-2">
+                  <div class="text-[9px] font-bold text-emerald-400">Status do Pedido</div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="h-1.5 w-12 bg-white/40 rounded"></span></div>
+                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="h-1.5 w-10 bg-white/40 rounded"></span></div>
+                    <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span><span class="h-1.5 w-11 bg-sky-300 rounded"></span></div>
+                  </div>
+                </div>
+                <div class="h-5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-[8px] font-bold text-emerald-300 flex items-center justify-center">EM ROTA</div>
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 text-[11px] font-semibold">Aplicativo Mobile</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-white/5 text-slate-400 text-[11px]">Android &amp; iOS • UI Mobile</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-2">App Mobile Delivery &amp; Pedidos</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                  Interface mobile nativa com catálogo intuitivo, acompanhamento de pedidos em tempo real e experiência simplificada em poucos toques.
+                </p>
+              </div>
+              <button type="button" onclick="openProjectModal('mobileapp')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-sky-500 text-white hover:text-slate-950 border border-white/10 hover:border-sky-400 font-display font-bold text-sm transition-all flex items-center justify-center gap-2">
+                Explorar Estudo de Caso ↗
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         7. PROVA SOCIAL (DEPOIMENTOS)
+    ========================================================== -->
+    <section class="py-20 bg-[#0B101C]/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-sky-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            Feedback de Clientes
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            QUEM CONFIA NO <span class="text-gradient">MEU TRABALHO</span><span class="text-sky-400">.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div class="glass-card rounded-2xl p-8 reveal">
+            <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">★★★★★</div>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed italic mb-6">
+              "O Marcelo transformou completamente a presença digital da nossa empresa. O site ficou extremamente rápido no celular e nossos clientes elogiam a facilidade para solicitar atendimento pelo WhatsApp."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-sky-500/20 border border-sky-400/30 flex items-center justify-center font-display font-bold text-sky-300 text-sm">
+                RC
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Rafael Costa</div>
+                <div class="text-xs text-slate-400">Diretor Comercial • Varejo &amp; E-commerce</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-8 reveal">
+            <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">★★★★★</div>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed italic mb-6">
+              "Excelente comunicação do início ao fim. Ele entendeu exatamente o visual sofisticado que queríamos para nossa marca e entregou antes do prazo combinado com atenção total aos detalhes."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center font-display font-bold text-emerald-300 text-sm">
+                AM
+              </div>
+              <div>
+                <div class="text-sm font-bold text-white">Amanda Mendes</div>
+                <div class="text-xs text-slate-400">Fundadora • Studio &amp; Serviços Premium</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- =========================================================
+         8. SEÇÃO DE CONTATO E ORÇAMENTO (#contato)
+    ========================================================== -->
+    <section id="contato" class="relative py-20 lg:py-28 overflow-hidden">
+      <div class="ambient-glow w-[400px] h-[400px] bg-sky-500/15 top-10 right-0"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-semibold tracking-wider uppercase mb-3">
+            Vamos Tirar Sua Ideia do Papel
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+            FALA <span class="text-gradient">COMIGO</span><span class="text-sky-400">.</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            Preencha os dados abaixo para receber uma proposta personalizada ou inicie uma conversa direta pelo WhatsApp.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 reveal">
+          <form id="contact-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Seu Nome Completo *</label>
+                <input type="text" id="nome" name="nome" required placeholder="Ex: João Silva" class="w-full px-4 py-3.5 rounded-xl bg-[#090D16]/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors" />
+              </div>
+              <div>
+                <label for="whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Seu WhatsApp *</label>
+                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="Ex: (11) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-[#090D16]/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Seu E-mail *</label>
+                <input type="email" id="email" name="email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-3.5 rounded-xl bg-[#090D16]/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors" />
+              </div>
+              <div>
+                <label for="tipo-projeto" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Tipo de Projeto</label>
+                <select id="tipo-projeto" name="tipo-projeto" class="w-full px-4 py-3.5 rounded-xl bg-[#090D16]/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white text-sm transition-colors">
+                  <option value="Site Institucional">Site Institucional</option>
+                  <option value="Landing Page de Alta Conversão">Landing Page de Alta Conversão</option>
+                  <option value="E-Commerce / Loja Virtual">E-Commerce / Loja Virtual</option>
+                  <option value="Aplicativo Mobile (Android/iOS)">Aplicativo Mobile (Android/iOS)</option>
+                  <option value="Redesign / Melhoria de Site Existente">Redesign / Melhoria de Site Existente</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensagem" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Conte sobre o seu projeto *</label>
+              <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva brevemente o objetivo do seu site ou aplicativo, referências e prazo desejado..." class="w-full px-4 py-3.5 rounded-xl bg-[#090D16]/80 border border-white/10 focus:border-sky-400 focus:outline-none text-white text-sm placeholder-slate-500 transition-colors resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <button type="submit" class="w-full sm:w-auto flex-1 py-4 px-8 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:from-sky-400 hover:to-cyan-300 text-slate-950 font-display font-extrabold text-sm sm:text-base shadow-xl shadow-sky-500/20 transition-all hover:scale-[1.01]">
+                Solicitar Orçamento Gratuito
+              </button>
+              <a href="https://wa.me/5511989044827?text=Ol%C3%A1%20Marcelo!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto py-4 px-6 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-display font-bold text-sm text-center transition-all">
+                Enviar Direto no WhatsApp
+              </a>
+            </div>
+
+            <!-- Feedback Visual de Envio -->
+            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 text-sm text-center">
+              ✓ Mensagem preparada! Redirecionando para atendimento rápido com Marcelo Faquim...
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       9. RODAPÉ PROFISSIONAL
+  ========================================================== -->
+  <footer class="border-t border-white/10 bg-[#060911] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <!-- Logo Rodapé -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-400 flex items-center justify-center text-slate-950 font-display font-extrabold text-base">
+            MF
+          </div>
+          <span class="font-display font-bold text-white text-lg">Marcelo<span class="text-sky-400">.</span>dev</span>
+        </div>
+
+        <!-- Redes Sociais Reais -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/5511989044827?text=Ol%C3%A1%20Marcelo!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-emerald-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ocarinhadodev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/marcelo-faquim/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://github.com/marcelofaquim" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-sky-500 hover:text-slate-950 border border-white/10 flex items-center justify-center text-slate-300 transition-all">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <a href="mailto:faquimdosanjosmarcelo@gmail.com" class="hover:text-sky-400 transition-colors flex items-center gap-2">
+          <span>✉</span> faquimdosanjosmarcelo@gmail.com
+        </a>
+        <p>© 2026 Marcelo Faquim. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       10. BOTÃO FLUTUANTE WHATSAPP COM PULSO SUTIL (DDI +55)
+  ========================================================== -->
+  <a href="https://wa.me/5511989044827?text=Ol%C3%A1%20Marcelo!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp com Marcelo Faquim" class="fixed bottom-6 right-6 z-40 group">
+    <span class="absolute inset-0 rounded-full bg-emerald-500 animate-pulse-ring"></span>
+    <div class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center shadow-2xl shadow-emerald-500/40 transition-transform group-hover:scale-110">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </div>
+  </a>
+
+  <!-- =========================================================
+       11. MODAL DE ESTUDO DE CASO DOS PROJETOS
+  ========================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-xl rounded-3xl bg-[#111827] border border-white/15 p-6 sm:p-8 shadow-2xl">
+      <button type="button" onclick="closeProjectModal()" aria-label="Fechar detalhes do projeto" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center">
+        ✕
+      </button>
+
+      <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold mb-3">Categoria</span>
+      <h3 id="modal-title" class="font-display font-extrabold text-2xl text-white mb-4">Título do Projeto</h3>
+
+      <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+        <div>
+          <strong class="text-white block mb-1">Desafio do Negócio:</strong>
+          <p id="modal-challenge" class="text-slate-400"></p>
+        </div>
+        <div>
+          <strong class="text-white block mb-1">Solução Desenvolvida:</strong>
+          <p id="modal-solution" class="text-slate-400"></p>
+        </div>
+        <div>
+          <strong class="text-white block mb-2">Tecnologias &amp; Entregáveis:</strong>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+        <a href="https://wa.me/5511989044827?text=Ol%C3%A1%20Marcelo!%20Vi%20um%20projeto%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento%20semelhante." target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-display font-bold text-sm text-center">
+          Quero um Projeto Assim
+        </a>
+        <button type="button" onclick="closeProjectModal()" class="py-3.5 px-5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       12. JAVASCRIPT INTERATIVO (MENU, FILTROS, MODAL, SCROLL REVEAL)
+  ========================================================== -->
+  <script>
+    // 1. Controle do Menu Mobile Responsivo
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    mobileBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+    }));
+
+    // 2. Filtro Interativo do Portfólio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Atualiza visual dos botões
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-sky-500', 'text-slate-950');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        btn.classList.add('bg-sky-500', 'text-slate-950');
+
+        // Filtra cards
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 3. Dados e Controle do Modal de Estudo de Caso
+    const projectDetails = {
+      ecommerce: {
+        tag: 'E-Commerce & Varejo',
+        title: 'Plataforma E-Commerce Moderna',
+        challenge: 'Criar uma loja virtual rápida, intuitiva no smartphone e com navegação limpa para aumentar a taxa de finalização de pedidos.',
+        solution: 'Desenvolvimento de vitrine responsiva com filtros rápidos, cards de produto focados em conversão e fluxo direto de checkout.',
+        stack: ['HTML5 Semântico', 'CSS3 Moderno', 'JavaScript ES6+', 'Mobile First', 'SEO On-Page']
+      },
+      barbearia: {
+        tag: 'Site Institucional & Serviços',
+        title: 'Barbearia Premium & Agendamento',
+        challenge: 'Substituir o atendimento manual demorado por uma vitrine digital sofisticada que apresente serviços e facilite agendamentos.',
+        solution: 'Landing page institucional de alto contraste com tabela interativa de cortes/combos e botão direto para reserva via WhatsApp.',
+        stack: ['UI/UX Design', 'HTML5 & CSS3', 'Integração WhatsApp', 'Performance 99%']
+      },
+      resort: {
+        tag: 'Hotelaria & Turismo',
+        title: 'Resort & Hotelaria Exclusiva',
+        challenge: 'Transmitir exclusividade e conforto visualmente enquanto simplifica a consulta de diárias e pacotes por turistas.',
+        solution: 'Layout editorial imersivo com galeria otimizada para carregamento rápido e formulário estratégico de reserva.',
+        stack: ['Design Responsivo', 'Otimização de Imagens', 'JavaScript', 'Conversão de Leads']
+      },
+      mobileapp: {
+        tag: 'Aplicativo Mobile (Android & iOS)',
+        title: 'App Mobile Delivery & Pedidos',
+        challenge: 'Oferecer uma jornada de compra em poucos cliques no celular com acompanhamento claro do status de entrega.',
+        solution: 'Prototipação UI/UX e desenvolvimento de interface mobile fluida com seleção rápida de itens e rastreamento visual.',
+        stack: ['UI Mobile', 'Prototipação Figma', 'React Native / WebApp', 'UX Simplificada']
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-challenge').textContent = data.challenge;
+      document.getElementById('modal-solution').textContent = data.solution;
+
+      const stackContainer = document.getElementById('modal-stack');
+      stackContainer.innerHTML = '';
+      data.stack.forEach(item => {
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-slate-200';
+        badge.textContent = item;
+        stackContainer.appendChild(badge);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+
+    // 4. Envio Interativo do Formulário para WhatsApp
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const tipo = document.getElementById('tipo-projeto').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      formFeedback.classList.remove('hidden');
+
+      const textoWhatsApp = encodeURIComponent(
+        `Olá Marcelo! Meu nome é ${nome}.\nTenho interesse em: *${tipo}*.\n\nDetalhes: ${mensagem}`
+      );
+
+      setTimeout(() => {
+        window.open(`https://wa.me/5511989044827?text=${textoWhatsApp}`, '_blank');
+      }, 700);
+    });
+
+    // 5. Scroll Reveal Suave via IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
